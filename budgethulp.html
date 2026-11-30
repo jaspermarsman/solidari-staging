@@ -1499,6 +1499,152 @@ const T = {
     week_nibud_ok:(n)=>`Przeciętna rodzina wydaje tygodniowo €${n} na to.`,
     week_nibud_hoog:(n)=>`Nieco powyżej średniej (€${n} tygodniowo).`,
   },
+  // Russisch (PLAN 6): vertaald uit het Nederlands, aanspreekvorm вы; nog niet nagekeken.
+  ru:{
+    welkom:'Здравствуйте! Я помогу вам с бюджетом.\nЯ задам вам вопросы — по одному. Так мы вместе увидим, сколько денег у вас остаётся каждый месяц.',
+    start:'Давайте начнём 👇',
+    sit_v:'Кто живёт у вас дома?',
+    sit_opties:[
+      {id:'alleen',   l:'👤 Только я'},
+      {id:'stel',     l:'👫 Я и мой партнёр'},
+      {id:'eenouder', l:'👩‍👧 Я и мой ребёнок (дети)'},
+      {id:'gezin',    l:'👨‍👩‍👧‍👦 Мы с детьми'},
+      {id:'thuis',    l:'🏠 Я живу у родственников или в приюте'},
+    ],
+    thuis_uitleg:'У вас нет своих расходов на жильё, поэтому я пропущу аренду, энергию и страховки.',
+    inkomen_v:'Сколько денег вы получаете в месяц?',
+    inkomen_u:'Это ваша зарплата нетто или пособие — сумма, которая на самом деле приходит на ваш счёт. То есть после налогов.',
+    huur_v:'Сколько вы платите в месяц за аренду или ипотеку?',
+    huur_u:'',
+    huur_hoog:(p)=>`Это ${p}% вашего дохода. Nibud (национальный институт по бюджету) советует максимум 35–40%. Вы уже проверили, есть ли у вас право на huurtoeslag (доплату на аренду)?`,
+    huur_ok:(p)=>`Это ${p}% вашего дохода. Хорошее соотношение.`,
+    huurtsl_v:'Вы получаете huurtoeslag (доплату на аренду)?',
+    huurtsl_u:'Huurtoeslag — это доплата от государства, если ваша аренда высокая по сравнению с вашим доходом.',
+    huurtsl_ja_v:'Сколько huurtoeslag вы получаете в месяц?',
+    huurtsl_ja_u:'Посмотрите на belastingdienst.nl или в приложении Belastingdienst (налоговая служба).',
+    huurtsl_ja_r:'Хорошо! Значит, ваши настоящие расходы на жильё меньше, чем ваша аренда.',
+    huurtsl_nee_tip:'Возможно, у вас всё же есть на него право. Проверьте на belastingdienst.nl — разница может быть сотни евро в год.',
+    energie_v:'Сколько вы платите в месяц за газ, электричество и воду вместе?',
+    energie_u:'Введите общую сумму вашего ежемесячного авансового платежа или фиксированной суммы.',
+    energie_hoog:'Это больше среднего. Ваш авансовый платёж недавно повысили?',
+    energie_laag:'Это кажется мало. Вы считаете газ, электричество и воду — всё вместе?',
+    telefoon_v:'Сколько вы платите в месяц за ТВ и домашний интернет?',
+    telefoon_u:'Введите здесь вместе вашу подписку на ТВ и домашний интернет.',
+    telefoon_hoog:'Это довольно много. Посмотрите, есть ли более дешёвые тарифы.',
+    zorgverzek_v:'Сколько вы платите в месяц за медицинскую страховку?',
+    zorgverzek_u:'Это ваш ежемесячный взнос за базовую страховку, плюс дополнительная страховка, если она у вас есть.',
+    zorgverzek_laag:'Для медицинской страховки это кажется мало. Средний взнос — около €130–150 в месяц.',
+    zorgverzek_hoog:'Это больше среднего. У вас есть ещё и дополнительная страховка?',
+    zorgtsl_v:'Вы получаете zorgtoeslag (доплату на медицинскую страховку)?',
+    zorgtsl_u:'Zorgtoeslag — это доплата от государства на вашу медицинскую страховку для людей с более низким доходом.',
+    zorgtsl_ja_v:'Сколько zorgtoeslag вы получаете в месяц?',
+    zorgtsl_ja_u:'Это можно найти на belastingdienst.nl или в приложении.',
+    zorgtsl_nee_tip:'С более низким доходом у вас, возможно, есть право на zorgtoeslag (доплату на медицинскую страховку). Проверьте на belastingdienst.nl.',
+    auto_v:'У вас есть машина?',
+    autoverzek_v:'Сколько вы платите в месяц за страховку машины?',
+    autoverzek_u:'Введите сумму за месяц. Вы платите за год? Тогда разделите на 12.',
+    inboedel_v:'Сколько вы платите в месяц за страховку имущества и страховку ответственности?',
+    inboedel_u:'Это страховки для ваших вещей дома и на случай, если вы случайно причините кому-то ущерб.',
+    inboedel_laag:'Вы уверены, что у вас есть страховка имущества? Она важна при пожаре или краже.',
+    begrafenis_v:'У вас есть страховка на похороны?',
+    begrafenis_ja_v:'Сколько вы платите в месяц за страховку на похороны?',
+    begrafenis_ja_u:'Вы платите за год или за квартал? Тогда разделите на 12 или на 3.',
+    vervoer_v:'Сколько вы платите в месяц за транспорт?',
+    vervoer_u:'Например, проездной на общественный транспорт, бензин, парковка или ремонт велосипеда. Нет машины? Тогда только общественный транспорт и велосипед.',
+    vervoer_v_auto:'Сколько вы платите в месяц за общественный транспорт, парковку и велосипед?',
+    vervoer_u_auto:'Расходы на машину, например бензин и разрешение на парковку, можно ввести здесь. Страховку машины вы уже ввели.',
+    vervoer_nul:'Нет расходов на транспорт? Вспомните также про отдельный билет на автобус или ремонт велосипеда время от времени.',
+    schulden_v:'У вас есть кредиты или платежи в рассрочку?',
+    schulden_u:'Например, личный кредит, минус на счёте или договор о рассрочке со страховой компанией, телефонной компанией или муниципалитетом (gemeente).',
+    schulden_ja_v:'Сколько вы платите в месяц за погашение долгов или кредитов?',
+    schulden_ja_u:'Введите общую сумму в месяц всех платежей вместе.',
+    schulden_r:'Долги влияют на ваш бюджет. Нужна помощь? Помочь может специалист по долгам, бюджетный коуч или Vrijwillige Schuldhulp Brigade (добровольцы, которые помогают с долгами) — часто бесплатно.',
+    abonnem_v:'У вас есть подписки, например Netflix, Spotify или спортзал?',
+    abonnem_u:'Добавляйте подписки по одной. Так вы точно увидите, куда уходят ваши деньги.',
+    abonnem_hoog:'Это довольно много для подписок. Какими вы правда пользуетесь каждый месяц?',
+    abonnem_nog:'Добавить ещё одну подписку?',
+    boodschappen_v:'Сколько вы тратите в месяц на продукты?',
+    boodschappen_u:'Это еда и напитки. Вы покупаете продукты каждую неделю? Тогда умножьте на 4.',
+    boodschappen_week:'💡 Продукты за неделю × 4 ≈ ваша сумма за месяц.',
+    boodschappen_laag:'Это кажется мало. Посчитайте также средства для уборки, шампунь и мыло. И вы иногда берёте еду навынос или заказываете доставку?',
+    boodschappen_hoog:'Это больше среднего для вашей ситуации. Вы покупаете готовую еду или часто едите вне дома?',
+    overig_v:'Есть ли у вас другие постоянные расходы в месяц?',
+    overig_u:'Напишите название расхода и сумму. Например, одежда, парикмахер, игрушки для детей или расходы на школу.',
+    overig_nul:'Других расходов нет? Вспомните и о небольших постоянных расходах: парикмахер, школьные мероприятия или членские взносы.',
+    sparen_v:'Сколько вы хотите откладывать каждый месяц?',
+    sparen_u:'Откладывать деньги — это осознанный выбор в вашем бюджете. Даже небольшая сумма помогает.',
+    sparen_jaar:(n)=>`Это €${Math.round(n*12).toLocaleString('nl-NL')} в год. Отлично!`,
+    sparen_tip:'В вашем бюджете есть свободные деньги. Даже €25 в месяц, отложенные в сторону, дают финансовую уверенность.',
+    ja:'✅ Да', nee:'❌ Нет',
+    stuur:'→', overslaan:'Не знаю — пропустить',
+    naam_placeholder:'Какие расходы?',
+    bedrag_placeholder:'Сумма',
+    res_titel:'Ваш бюджет на месяц',
+    res_sub:'Минимальные нормы Nibud, июль 2025',
+    overschot:'Остаток в месяц',
+    tekort:'Нехватка в месяц',
+    per_week:'В неделю',
+    per_dag:'В день',
+    inkomen_lbl:'Общий доход',
+    netto_woon:'нетто после toeslag',
+    totaal_uit:'Всего расходов',
+    excel_btn:'Скачать Excel', pdf_btn:'PDF для куратора', print_btn:'🖨 Распечатать', opnieuw_btn:'Начать заново', excel_bezig:'Создаю Excel...', pdf_bezig:'Создаю PDF...',
+    nibud_bron:'Источник: минимальные примерные бюджеты Nibud, июль 2025',
+    disclaimer:'Примерный обзор. Суммы основаны на нормах Nibud (уровень bijstand — социального пособия). Если есть вопросы, обратитесь в ваш Sociaal Wijkteam (социальная служба района) или к добровольцам, которые помогают с документами (formulierenbrigade).',
+    badge_hoog:'высоко', badge_ok:'хорошо',
+    // Excel labels
+    kolom_post:'Статья', kolom_maand:'В месяц (€)', kolom_nibud:'Норма Nibud (€)',
+    kolom_categorie:'Категория', kolom_week:'В неделю (€)', kolom_dag:'В день (€)',
+    tab_budget:'Мой бюджет', tab_week:'Бюджет на неделю',
+    sectie_inkomsten:'ДОХОДЫ', sectie_uitgaven:'РАСХОДЫ',
+    sparen_lbl:'Сбережения',
+    adv_pos:(n)=>`У вас остаётся ${fmt(n)} в месяц.`,
+    adv_neg:(n)=>`Вы тратите на ${fmt(Math.abs(n))} больше, чем зарабатываете. Поговорите с бюджетным коучем — он помогает бесплатно.`,
+    adv_spaar:(n)=>`Вы откладываете ${fmt(n)} в месяц (${fmt(n*12)} в год).`,
+    adv_toeslag:'Всегда проверяйте на belastingdienst.nl, есть ли у вас право на toeslagen (доплаты от государства).',
+    ai_uitnodiging_titel:'Хотите личный совет?',
+    ai_uitnodiging_sub:'☀️ Работает на Claude AI',
+    ai_uitnodiging_tekst:'Я могу проанализировать ваш бюджет и узнать, какая помощь есть в вашем муниципалитете (gemeente).',
+    ai_privacy:'Суммы вашего бюджета и ваш муниципалитет отправляются в защищённый ИИ-сервис. Без имён, без номеров счетов. Данные не сохраняются.',
+    ai_ja:'Да, проанализируйте мой бюджет →',
+    ai_nee:'Нет, спасибо',
+    ai_gemeente_v:'В каком муниципалитете (gemeente) вы живёте?',
+    ai_gemeente_placeholder:'Например: Utrecht, Lelystad, Amsterdam...',
+    ai_laden:'Я анализирую ваш бюджет и ищу помощь в вашем муниципалитете...',
+    ai_tab_hulp:'Помощь в',
+    ai_kolom_regeling:'Программа помощи',
+    ai_kolom_contact:'Контакт / Сайт',
+    ai_offline_titel:'Сейчас недоступно',
+    ai_offline_sub:'Функция анализа работает в солнечные дни',
+    ai_offline_tekst:'ИИ-анализ сейчас не работает — сервер работает на солнечной энергии и сейчас выключен. Вы можете сами поискать на <strong style="color:white;">gemeente.nl</strong> или позвонить в <strong style="color:white;">Sociaal Wijkteam</strong> (социальная служба района) вашего муниципалитета, чтобы получить помощь с денежными вопросами.',
+    // Weekbudget
+    controle_titel:'Всё верно?',
+    controle_sub:'Проверьте введённые данные — нажмите ✏️, чтобы изменить',
+    controle_ok:'✓ Всё верно — показать результат',
+    controle_bewerk:'✏️ Изменить',
+    lbl_huur:'Аренда / ипотека', lbl_huurtoeslag:'Huurtoeslag', lbl_energie:'Энергия',
+    lbl_telefoon:'Телефон и интернет', lbl_zorgverzek:'Медицинская страховка', lbl_zorgtoeslag:'Zorgtoeslag',
+    lbl_autoverzek:'Страховка машины', lbl_inboedel:'Страховка имущества', lbl_begrafenis:'Страховка на похороны',
+    lbl_vervoer:'Транспорт', lbl_schulden:'Кредиты', lbl_boodschappen:'Продукты',
+    lbl_overig:'Другие расходы', lbl_sparen:'Сбережения',
+    week_titel:'Ваш бюджет на неделю',
+    week_sub:'Так выглядят ваши свободные деньги каждую неделю',
+    week_dag_label:'Свободные деньги на день',
+    week_boodschappen:'🛒 Продукты',
+    week_boodschappen_sub:'Ваш бюджет на месяц, разделённый на 4,3',
+    week_vrij:'🎉 Отдых и свободное время',
+    week_vrij_sub:'Для кино, кафе или занятий',
+    week_overig:'🎁 Другое (подарки, перекусы, спонтанные покупки)',
+    week_overig_sub:'Для всего, что не запланировано',
+    week_uitleg:'Этот бюджет на неделю — примерный. В одни недели вы тратите больше, в другие — меньше. Важно среднее за месяц.',
+    week_cat_bood:'Продукты и еда',
+    week_cat_kled:'Одежда и уход',
+    week_cat_buf:'Запас и непредвиденное',
+    week_cat_verv:'Транспорт',
+    week_cat_abon:'Подписки',
+    week_nibud_ok:(n)=>`Средняя семья тратит на это €${n} в неделю.`,
+    week_nibud_hoog:(n)=>`Вы закладываете немного больше среднего (€${n} в неделю).`,
+  },
 };
 
 // ══════════════════════════════════════════════════════
@@ -1537,6 +1683,7 @@ function sol(tekst, type='', ms=0){
   });
 }
 function user(tekst){
+  _beantwoord=true;
   const b=document.getElementById('berichten');
   const w=document.createElement('div');
   w.className='bericht-user';
@@ -1546,6 +1693,14 @@ function user(tekst){
 function setVoortgang(n){ document.getElementById('voortgang').style.width=Math.round((n/TOTAAL_STAPPEN)*100)+'%'; }
 
 // ── Keuze knoppen
+// PLAN 6: na een antwoord verdwijnt de knop waar de focus op stond. Zet de focus dan op de eerste
+// nieuwe knop, zodat toetsenbord en schermlezer verder kunnen. Niet bij de eerste vraag (dan is er
+// nog niets beantwoord) en niet als de focus ergens anders op staat.
+let _beantwoord=false;
+function focusNaAntwoord(el){
+  if(!_beantwoord||!el) return;
+  setTimeout(()=>{ const a=document.activeElement; if(!a||a===document.body) { try{ el.focus({preventScroll:true}); }catch(e){} } },60);
+}
 function toonKeuze(opties, cb){
   const z=document.getElementById('invoer-inner');
   const r=document.createElement('div'); r.className='keuze-rij';
@@ -1555,6 +1710,7 @@ function toonKeuze(opties, cb){
     r.appendChild(btn);
   });
   z.appendChild(r); scrollNaar();
+  focusNaAntwoord(r.querySelector('button'));
 }
 
 // ── Ja / Nee
@@ -1572,6 +1728,7 @@ function toonJaNee(jaCb, neeCb, optioneel){
     sk.onclick=()=>{ verbergInvoer(); neeCb(); }; z.appendChild(sk);
   }
   scrollNaar();
+  focusNaAntwoord(ja);
 }
 
 // ── Bedrag invoer
@@ -1588,6 +1745,12 @@ function toonBedrag(id, optioneel, cb){
   };
   btn.onclick=go;
   w.querySelector('input').addEventListener('keydown',e=>{ if(e.key==='Enter') go(); });
+  // PLAN 6: het veld verwijst naar de vraag die er net boven gesteld is, zodat een schermlezer
+  // bij het veld ook de vraag noemt ("Bedrag in euro", daarna de vraag). De naam zelf blijft de
+  // vertaalde "Bedrag in euro" uit components.js.
+  const vragen=document.querySelectorAll('#berichten .bericht-sol .bel-sol');
+  const vraag=vragen[vragen.length-1];
+  if(vraag){ if(!vraag.id) vraag.id='vraag-bij-'+id; w.querySelector('input').setAttribute('aria-describedby', vraag.id); }
   r.appendChild(w); r.appendChild(btn); z.appendChild(r);
   if(optioneel){
     const sk=document.createElement('button'); sk.className='overslaan-link'; sk.textContent=t.overslaan;

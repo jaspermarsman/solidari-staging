@@ -20,8 +20,45 @@ window.Solidari = window.Solidari || {};
   try {
     const m = /[?&]taal=([^&#]*)/i.exec(window.location.search);
     const code = m ? decodeURIComponent(m[1]).trim().toUpperCase() : '';
-    if (['NL', 'EN', 'AR', 'TI', 'TR', 'UK', 'FA', 'RO', 'PL'].includes(code)) localStorage.setItem('solidari-taal', code);
+    if (['NL', 'EN', 'AR', 'TI', 'TR', 'UK', 'FA', 'RO', 'PL', 'RU'].includes(code)) localStorage.setItem('solidari-taal', code);
   } catch (e) {}
+})();
+
+// Russisch (PLAN 6, B-6): alleen de Brief Begrijper, Budgethulp en Goed Voorbereid zijn vertaald.
+// Op elke andere pagina is de taal Engels, met bovenaan een korte Russische melding (components.js).
+// De wens "Russisch" blijft bewaard in solidari-taal-wens, zodat de drie pagina's weer Russisch zijn.
+// Dit staat hier omdat i18n.js op de andere pagina's vóór het eigen script van de pagina laadt:
+// die pagina's kennen geen 'RU' en lezen de opgeslagen taal zelf.
+Solidari.ru = (function() {
+  const PAGINAS = ['brief.html', 'budgethulp.html', 'goedvoorbereid.html'];
+  let pagina = 'index.html';
+  try { pagina = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase(); } catch (e) {}
+  const heeftRu = PAGINAS.includes(pagina);
+  const lees = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const zet = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
+  let terugval = false;   // true: deze pagina staat in het Engels omdat Russisch gevraagd is
+  const nu = (lees('solidari-taal') || '').toUpperCase();
+  if (nu === 'RU') {
+    if (heeftRu) zet('solidari-taal-wens', null);
+    else { zet('solidari-taal-wens', 'RU'); zet('solidari-taal', 'EN'); terugval = true; }
+  } else if (lees('solidari-taal-wens') === 'RU') {
+    // De wens geldt alleen zolang de taal nog het Engels van de terugval is.
+    if (nu !== 'EN') zet('solidari-taal-wens', null);
+    else if (heeftRu) { zet('solidari-taal', 'RU'); zet('solidari-taal-wens', null); }
+    else terugval = true;
+  }
+  return {
+    PAGINAS, heeftRu,
+    terugval: () => terugval,
+    // Een taalkeuze van de gebruiker. Geeft de taal terug waarin deze pagina moet staan.
+    kies(code) {
+      const c = String(code || '').toUpperCase();
+      if (c !== 'RU' || heeftRu) { zet('solidari-taal-wens', null); terugval = false; return c; }
+      zet('solidari-taal-wens', 'RU');
+      terugval = true;
+      return 'EN';
+    },
+  };
 })();
 
 Solidari.i18n = (function() {
@@ -1025,6 +1062,124 @@ Solidari.i18n = (function() {
       'a11y-menu-openen': 'Otwórz menu',
       'over-transparantie': 'Tłumaczenia na Solidari zostały zrobione przez AI i sprawdzone przez drugie AI. Osoba, dla której to język ojczysty, jeszcze ich nie oceniła. Widzisz błąd? Pomóż nam na <a href="vertaalhulp.html">stronie pomocy w tłumaczeniu</a>.',
     },
+
+    // Russisch (PLAN 6): vertaald uit het Nederlands, aanspreekvorm вы; nog niet nagekeken.
+    RU: {
+      // Nav
+      'nav-tools':    'Инструменты',
+      'nav-over':     'О нас',
+      'nav-feedback': 'Отзыв',
+      'nav-privacy':  'Конфиденциальность',
+      // Footer
+      'footer-cookies': 'Без cookies · Без хранения данных · Без рекламы',
+      'footer-vertaalhulp': 'Помогите с переводом',
+      // Tool namen (voor homepage én tools.html)
+      'tool-brief-naam':        'Объяснение писем',
+      'tool-brief-omschrijving':'Сфотографируйте ваше письмо. Мы объясним, что в нём написано, что вам нужно сделать и когда.',
+      'tool-budget-naam':        'Помощь с бюджетом',
+      'tool-budget-omschrijving':'Запишите ваши доходы и расходы. Шаг за шагом, простым языком. Потом скачайте обзор.',
+      'tool-toeslagen-naam':     'Калькулятор toeslagen',
+      'tool-18jaar-naam':        'Исполняется 18 лет',
+      'tool-naturalisatie-naam': 'Проверка натурализации',
+      'tool-loont-naam':         'Выгодно ли работать?',
+      'tool-rechten-naam':       'Права и обязанности',
+      'tool-digi-naam':          'Цифровая помощь',
+      'tool-gv-naam':            'Хорошая подготовка',
+      // Toegankelijkheid / spraak
+      'a11y-luister': 'Слушать',
+      'a11y-stop': 'Стоп',
+      'a11y-voorlezen-aan': 'Чтение вслух включено',
+      'a11y-voorlezen-uitleg': 'Чтение вслух включено. Нажмите на текст, чтобы его услышать.',
+      'a11y-geen-stem-taal': 'На этом устройстве нет голоса для чтения на этом языке.',
+      'a11y-voorlezen-uit': 'Чтение вслух выключено',
+      'a11y-tik-om-te-luisteren': 'Нажмите на текст, чтобы послушать',
+      'a11y-kies-taal': 'Выберите ваш язык',
+      'a11y-geen-stem': 'Чтение вслух не работает на этом устройстве',
+      'a11y-spreek': 'Говорите вместо того, чтобы печатать',
+      'a11y-luisteren-nu': 'Я слушаю…',
+      'a11y-opnieuw': 'Ещё раз',
+      'a11y-terug': 'Назад',
+      'nav-terug-tools': 'Назад ко всем инструментам',
+      'a11y-begin': 'Начните здесь',
+      'a11y-foto': 'Сделайте фото',
+      // Uploadvlak brief.html (PLAN 18, K-2). TI: Nederlandse tekst naast het pictogram, tot een TI-spreker meekijkt.
+      'upload-kies-bestand': 'Выберите файл',
+      'upload-formaten': 'JPG, PNG, HEIC или PDF · Максимум 10 МБ',
+      // Brief Begrijper v2 (PLAN 20)
+      'brief-wat-staat-er': 'Что написано в этом письме?',
+      'brief-wat-doen': 'Что вам нужно сделать?',
+      'brief-bezwaar': 'Не согласны?',
+      'brief-contact': 'Контакты',
+      'brief-niets-doen': 'Вам ничего не нужно делать. Сохраните письмо.',
+      'brief-verlopen-titel': 'Дата в письме уже прошла',
+      'brief-verlopen-tekst': 'Позвоните отправителю сегодня же. Спросите, что вы ещё можете сделать.',
+      'brief-in-de-brief': 'В письме написано:',
+      'brief-als-niets': 'Если вы ничего не сделаете',
+      'brief-twijfel': 'Плохо читается',
+      'brief-deadline-onzeker': 'Мы не смогли точно найти дату в письме. Посмотрите сами в письме, какая там дата.',
+      'brief-afgekapt': 'Письмо длинное. Объяснена только первая часть.',
+      'brief-pagina-erbij': 'Ещё одна страница',
+      'brief-te-veel-paginas': 'Вы можете выбрать максимум 4 фото.',
+      'brief-bezig': 'Мы читаем ваше письмо и пишем объяснение…',
+      'brief-fout-titel': 'Что-то пошло не так',
+      'brief-fout-geen_bestand': 'Сначала выберите фото или PDF вашего письма.',
+      'brief-fout-geen_tekst': 'Мы не нашли текст на фото. Положите письмо ровно, проверьте, что света достаточно, и сделайте новое фото.',
+      'brief-fout-onleesbaar': 'Фото недостаточно чёткое. Сделайте новое фото прямо над письмом.',
+      'brief-fout-te_groot': 'Файл слишком большой. Максимум 10 МБ.',
+      'brief-fout-type': 'Такой файл мы не можем прочитать. Используйте фото или PDF.',
+      'brief-fout-te_veel': 'Подождите немного. Попробуйте ещё раз через минуту.',
+      'brief-fout-dagplafond': 'Сегодня Solidari уже объяснил максимальное количество писем. Попробуйте ещё раз завтра. Дело не в вашем письме.',
+      'brief-fout-storing': 'Инструмент сейчас недоступен. Попробуйте ещё раз через несколько минут.',
+      'brief-disclaimer': 'Внимание: это автоматическое объяснение, в нём могут быть ошибки. Есть сомнения? Обратитесь в {jl}, {vw} или в ваш Sociaal Wijkteam (социальная служба района).',
+      'brief-privacy-tekst': 'Письмо может содержать чувствительную информацию, например о вашем здоровье или о вашем статусе пребывания. Ваше имя, адрес, BSN (ваш личный номер в Нидерландах) и номер банковского счёта мы на нашем собственном сервере убираем, насколько это возможно. Это происходит автоматически и не всегда получается полностью. В ИИ-сервис {anthropic} попадает только оставшийся текст. Ничего не сохраняется. Вы также можете не пользоваться этим инструментом и показать письмо вашему куратору.',
+      // einde Brief Begrijper v2
+      'a11y-hulp': 'Помощь',
+      // Schermlezer-basis (PLAN-5 fase 3): skip-link, knopnamen, veldlabel. {x} = naam van de post.
+      'a11y-naar-inhoud': 'Перейти к содержанию',
+      'a11y-verstuur': 'Отправить',
+      'a11y-toevoegen': 'Добавить',
+      'a11y-wijzig-x': 'Изменить: {x}',
+      'a11y-label-vraag': 'Ваш вопрос',
+      // Spraakinvoer voor bedragen (PLAN-5 fase 5): veldlabels en de melding als er geen getal is gehoord.
+      'a11y-label-bedrag': 'Сумма в евро',
+      'a11y-label-kosten': 'Вид расходов',
+      'a11y-label-getal': 'Ваш ответ цифрами',
+      'a11y-geen-getal': 'Я не услышал число. Попробуйте ещё раз.',
+      'a11y-tik-nog-eens': 'Нажмите ещё раз, чтобы выбрать',
+      'a11y-nog-eens': 'Ещё раз',
+      'a11y-getal-klopt-niet': 'Это число не может быть правильным. Попробуйте ещё раз.',
+      'a11y-vraag-voorlezen': 'Хотите, чтобы мы читали вслух?',
+      'a11y-ja': 'Да',
+      'a11y-nee': 'Нет',
+      'a11y-checklist': 'Чек-лист',
+      'a11y-afgevinkt': 'отмечено',
+      'a11y-niet-gedaan': 'ещё не сделано',
+      'nav-taal': 'Язык',
+      'footer-contact': 'Контакты',
+      'ai-melding': 'Это ИИ-помощник, а не человек. В объяснении могут быть ошибки — проверяйте важную информацию в учреждении или у вашего куратора.',
+      // PLAN 21: knoppen onder een AI-antwoord, foutmeldingen op code, bronnen
+      'ai-duidelijk': 'Понятно',
+      'ai-eenvoudiger': 'Объясните проще',
+      'ai-niet-duidelijk': 'Непонятно',
+      'ai-dank': 'Спасибо.',
+      'ai-fout-te_veel': 'Сегодня вы задали много вопросов. Попробуйте ещё раз завтра.',
+      'ai-fout-dagplafond': 'Сегодня Solidari уже ответил на максимальное количество вопросов. Попробуйте ещё раз завтра.',
+      'ai-fout-storing': 'Сейчас не получается. Попробуйте ещё раз через несколько минут.',
+      'ai-bronnen': 'Источники',
+      'ai-fout-gemeente': 'Напишите только название вашего муниципалитета (gemeente), например Apeldoorn.',
+      'brief-gegeven-weg': 'Один номер из письма мы убрали. Посмотрите в самом письме, какой там номер.',
+      // PLAN 23 (K-1): vaste teksten bij het resultaat van de Brief Begrijper
+      'brief-uitleg-titel': 'Объяснение вашего письма',
+      'brief-afdrukken': 'Распечатать',
+      'brief-kopieren': 'Копировать',
+      'brief-gekopieerd': 'Скопировано',
+      'brief-nieuwe': 'Ещё одно письмо',
+      'ai-eenvoudiger-vraag': 'Объясни свой последний ответ ещё раз. Проще: короткие предложения, простые слова, не больше 80 слов. Без новой информации.',
+      'ai-gegenereerd': 'Создано с помощью ИИ',
+      'a11y-taal-kiezen': 'Выбрать язык',
+      'a11y-menu-openen': 'Открыть меню',
+      'over-transparantie': 'Переводы на Solidari сделаны с помощью ИИ и проверены вторым ИИ. Носитель языка их ещё не проверял. Видите ошибку? Помогите нам на <a href="vertaalhulp.html">странице помощи с переводом</a>.',
+    },
   };
 
   // RTL talen
@@ -1066,8 +1221,11 @@ Solidari.i18n = (function() {
       // Vertaal alle data-i18n elementen
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const sleutel = el.getAttribute('data-i18n');
-        if (t[sleutel] !== undefined) {
-          el.innerHTML = t[sleutel];
+        // Ontbreekt een sleutel in deze taal, dan Engels, daarna Nederlands (PLAN 6, B-6).
+        const tekst = t[sleutel] !== undefined ? t[sleutel]
+          : (vertalingen.EN || {})[sleutel] !== undefined ? vertalingen.EN[sleutel] : (vertalingen.NL || {})[sleutel];
+        if (tekst !== undefined) {
+          el.innerHTML = tekst;
         }
       });
 
@@ -1109,7 +1267,8 @@ Solidari.i18n = (function() {
       // Tweede argument (optioneel): een taalcode, hoofd- of kleine letters. Voor pagina's met een eigen
       // taalstand (brief.html). Zonder: de taal die passToe() het laatst zette.
       const code = taal ? String(taal).toUpperCase() : huidigeTaal;
-      return (vertalingen[code] || {})[sleutel] || sleutel;
+      // Ontbreekt de sleutel in deze taal: Engels, daarna Nederlands, en pas dan de sleutel (PLAN 6, B-6).
+      return (vertalingen[code] || {})[sleutel] || (vertalingen.EN || {})[sleutel] || (vertalingen.NL || {})[sleutel] || sleutel;
     },
   };
 

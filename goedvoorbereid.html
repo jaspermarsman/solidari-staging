@@ -198,7 +198,13 @@ function itemHTML(item){
   if(item && typeof item === 'object'){
     let h = '';
     if(item.intro) h += '<span class="regel-intro" data-lees>'+escapeHTML(item.intro)+'</span> ';
-    if(item.zeg)   h += '<span class="regel-zeg" data-lees data-lees-taal="NL">'+escapeHTML(item.zeg)+'</span>';
+    // PLAN 6: de zin is altijd Nederlands. lang="nl" laat een schermlezer van stem wisselen; het
+    // label (alleen voor de schermlezer, in de talen die het hebben) zegt waarom.
+    if(item.zeg){
+      const lbl = data().ui.zegLabel;
+      if(lbl) h += '<span class="sol-sr-only">'+escapeHTML(lbl)+' </span>';
+      h += '<span class="regel-zeg" lang="nl" data-lees data-lees-taal="NL">'+escapeHTML(item.zeg)+'</span>';
+    }
     if(item.eigen) h += '<span class="regel-eigen" data-lees>'+escapeHTML(item.eigen)+'</span>';
     if(item.na)    h += '<span class="regel-na" data-lees>'+escapeHTML(item.na)+'</span>';
     if(item.url)   h += '<a class="regel-link" href="'+escapeHTML(item.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(item.linkTekst||item.url)+'</a>';
@@ -445,7 +451,7 @@ function setupSpraak(){
   };
 }
 function spraakTaalCode(){
-  const map={NL:'nl-NL',EN:'en-US',AR:'ar-SA',TR:'tr-TR',UK:'uk-UA',FA:'fa-IR',RO:'ro-RO',PL:'pl-PL'};
+  const map={NL:'nl-NL',EN:'en-US',AR:'ar-SA',TR:'tr-TR',UK:'uk-UA',FA:'fa-IR',RO:'ro-RO',PL:'pl-PL',RU:'ru-RU'};
   return map[taal]||'nl-NL';
 }
 

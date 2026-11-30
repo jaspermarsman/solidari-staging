@@ -31,6 +31,7 @@
     FA: ['fa-IR', 'fa-AF', 'fa'],
     RO: ['ro-RO', 'ro'],
     PL: ['pl-PL', 'pl'],
+    RU: ['ru-RU', 'ru'],
   };
   // Talen die altijd bestand-eerst spelen, ongeacht manifestbron (D-19).
   const BESTAND_EERST = { FA: true };

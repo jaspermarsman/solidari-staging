@@ -89,7 +89,12 @@
     { code: 'FA', vlag: '🇦🇫', label: 'FA', naam: 'دری' },
     { code: 'RO', vlag: '🇷🇴', label: 'RO', naam: 'Română' },
     { code: 'PL', vlag: '🇵🇱', label: 'PL', naam: 'Polski' },
+    // Russisch (PLAN 6): zonder vlag (B-8), achteraan. Alleen de Brief Begrijper, Budgethulp en
+    // Goed Voorbereid zijn vertaald; elders is de pagina Engels met een Russische melding (B-6).
+    { code: 'RU', vlag: '', label: 'RU', naam: 'Русский' },
   ];
+  // Vlag met een spatie erachter, of niets: zonder vlag geen leeg vakje en geen losse spatie.
+  const vlagVoor = (t) => (t.vlag ? t.vlag + ' ' : '');
 
   // ── NAV HTML ───────────────────────────────────────────────────────────
   function maakNav() {
@@ -105,7 +110,7 @@
     }).join('');
 
     const taalItems = TALEN.map(t =>
-      `<button class="taal-dd-btn taal-btn" data-taal="${t.code}" data-naam="${t.naam}" lang="${t.code.toLowerCase()}">${t.vlag} ${t.naam}</button>`
+      `<button class="taal-dd-btn taal-btn" data-taal="${t.code}" data-naam="${t.naam}" lang="${t.code.toLowerCase()}">${vlagVoor(t)}${t.naam}</button>`
     ).join('');
 
     // Mobiel menu: tools uitgeschreven + taalwisseling
@@ -119,7 +124,7 @@
     }).join('');
 
     const mobileTaalItems = TALEN.map(t =>
-      `<button class="taal-btn mob-taal-btn" data-taal="${t.code}" data-naam="${t.naam}" lang="${t.code.toLowerCase()}">${t.vlag} ${t.naam}</button>`
+      `<button class="taal-btn mob-taal-btn" data-taal="${t.code}" data-naam="${t.naam}" lang="${t.code.toLowerCase()}">${vlagVoor(t)}${t.naam}</button>`
     ).join('');
 
     return `<nav id="solidari-nav-bar">
@@ -310,7 +315,10 @@
     let actiefeTaal = 'NL';
     try { actiefeTaal = localStorage.getItem('solidari-taal') || 'NL'; } catch(e) {}
 
-    function passTaalToe(taal) {
+    // doorGebruiker: een tik op een taalknop. Russisch op een pagina zonder Russisch wordt dan
+    // Engels, met de melding hieronder (PLAN 6, B-6; de regels staan in i18n.js, Solidari.ru).
+    function passTaalToe(taal, doorGebruiker) {
+      if (doorGebruiker && window.Solidari && Solidari.ru) taal = Solidari.ru.kies(taal);
       // Actief-state op alle taalknopen (nav + mobiel)
       document.querySelectorAll('.taal-btn[data-taal]').forEach(b => {
         b.classList.toggle('actief', b.dataset.taal === taal);
@@ -319,7 +327,7 @@
       // Update het zichtbare label in de trigger
       const taalObj = TALEN.find(t => t.code === taal);
       const huidig = document.querySelector('.taal-huidig');
-      if (huidig && taalObj) huidig.textContent = taalObj.vlag + ' ' + taalObj.label;
+      if (huidig && taalObj) huidig.textContent = vlagVoor(taalObj) + taalObj.label;
 
       if (window.Solidari && Solidari.i18n) Solidari.i18n.passToe(taal);
       if (typeof window.setTaal === 'function') {
@@ -330,11 +338,33 @@
       verversLuisterToggle();   // taal zonder voorlezen → schakelaar weg (S-7)
       try { a11yVerwerk(document.body); } catch (e) {}   // knopnamen/labels in de nieuwe taal
       verversNavLabels();
+      toonRuMelding();
+    }
+
+    // "Deze pagina is er nog niet in het Russisch": bovenaan de inhoud, in het Russisch (lang="ru"),
+    // zodat een schermlezer de zin met een Russische stem leest en de rest met een Engelse.
+    function toonRuMelding() {
+      const aan = !!(window.Solidari && Solidari.ru && Solidari.ru.terugval());
+      let m = document.querySelector('.sol-ru-melding');
+      if (!aan) { if (m) m.remove(); return; }
+      if (m) return;
+      m = document.createElement('p');
+      m.className = 'sol-ru-melding';
+      m.setAttribute('lang', 'ru');
+      m.setAttribute('dir', 'ltr');
+      m.setAttribute('role', 'note');
+      m.textContent = 'Эта страница пока доступна только на английском языке.';
+      m.style.cssText = 'margin:0;padding:12px 16px;background:#FFF4D6;color:#3D2E00;border-bottom:1px solid #E0C36A;font-size:1rem;line-height:1.4;text-align:center;';
+      const main = document.querySelector('main');
+      const nav = document.getElementById('solidari-nav');
+      if (main) main.prepend(m);
+      else if (nav && nav.parentNode) nav.parentNode.insertBefore(m, nav.nextSibling);
+      else document.body.prepend(m);
     }
 
     document.querySelectorAll('.taal-btn[data-taal]').forEach(btn => {
       btn.addEventListener('click', () => {
-        passTaalToe(btn.dataset.taal);
+        passTaalToe(btn.dataset.taal, true);
         // Gesproken bevestiging: de taalnaam in díe taal. Alleen in de voorleesstand: uit is uit
         // (PLAN 16, W-H). Het welkomstscherm zegt hem zelf, ook met de stand uit.
         const naam = btn.dataset.naam;
@@ -465,7 +495,7 @@
 
     const kaarten = TALEN.map(t =>
       `<button class="sol-a11y-welkom-kaart taal-btn" data-taal="${t.code}" data-naam="${t.naam}" lang="${t.code.toLowerCase()}">
-         <span class="sol-a11y-welkom-vlag" aria-hidden="true">${t.vlag}</span>
+         ${t.vlag ? `<span class="sol-a11y-welkom-vlag" aria-hidden="true">${t.vlag}</span>` : ''}
          <span class="sol-a11y-welkom-naam">${t.naam}</span>
        </button>`).join('');
 

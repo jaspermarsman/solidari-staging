@@ -87,7 +87,12 @@
       border-radius: 20px;
       border: 1px solid transparent;
       transition: all 0.2s;
+      /* PLAN 6: het zijn knoppen (voor toetsenbord en schermlezer); ze zien eruit als voorheen */
+      background: none;
+      font-family: inherit;
+      line-height: inherit;
     }
+    .taal-item:focus-visible { outline: 2px solid white; outline-offset: 2px; }
     .taal-item.actief { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.2); color: white; }
     .taal-item:hover { color: white; }
 
@@ -361,6 +366,7 @@
       gap: 1rem;
     }
     .resultaat-titel {
+      margin: 0;
       font-family: 'Playfair Display', serif;
       font-size: 1.3rem;
       font-weight: 700;
@@ -602,17 +608,18 @@
   </div>
   <!-- TALEN -->
   <div class="talen-balk">
-    <div class="talen-inhoud">
-      <span class="talen-label">Taal uitleg</span>
-      <span class="taal-item actief" data-taal="nl">🇳🇱 Nederlands</span>
-      <span class="taal-item" data-taal="en">🇬🇧 English</span>
-      <span class="taal-item" data-taal="ar">🇸🇦 العربية</span>
-      <span class="taal-item" data-taal="ti">🇪🇷 ትግርኛ</span>
-      <span class="taal-item" data-taal="tr">🇹🇷 Türkçe</span>
-      <span class="taal-item" data-taal="uk">🇺🇦 Українська</span>
-      <span class="taal-item" data-taal="fa">🇦🇫 دری</span>
-      <span class="taal-item" data-taal="ro">🇷🇴 Română</span>
-      <span class="taal-item" data-taal="pl">🇵🇱 Polski</span>
+    <div class="talen-inhoud" role="group" aria-labelledby="talen-label">
+      <span class="talen-label" id="talen-label">Taal uitleg</span>
+      <button type="button" class="taal-item actief" data-taal="nl" lang="nl" aria-pressed="true">🇳🇱 Nederlands</button>
+      <button type="button" class="taal-item" data-taal="en" lang="en" aria-pressed="false">🇬🇧 English</button>
+      <button type="button" class="taal-item" data-taal="ar" lang="ar" aria-pressed="false">🇸🇦 العربية</button>
+      <button type="button" class="taal-item" data-taal="ti" lang="ti" aria-pressed="false">🇪🇷 ትግርኛ</button>
+      <button type="button" class="taal-item" data-taal="tr" lang="tr" aria-pressed="false">🇹🇷 Türkçe</button>
+      <button type="button" class="taal-item" data-taal="uk" lang="uk" aria-pressed="false">🇺🇦 Українська</button>
+      <button type="button" class="taal-item" data-taal="fa" lang="fa" aria-pressed="false">🇦🇫 دری</button>
+      <button type="button" class="taal-item" data-taal="ro" lang="ro" aria-pressed="false">🇷🇴 Română</button>
+      <button type="button" class="taal-item" data-taal="pl" lang="pl" aria-pressed="false">🇵🇱 Polski</button>
+      <button type="button" class="taal-item" data-taal="ru" lang="ru" aria-pressed="false">Русский</button>
     </div>
   </div>
 </div>
@@ -740,10 +747,13 @@
     </div>
   </div>
 
+  <!-- Voor de schermlezer (PLAN 6): "we zijn bezig" terwijl de brief gelezen wordt. Blijft in de DOM. -->
+  <div id="brief-status" class="sol-sr-only" role="status" aria-live="polite"></div>
+
   <!-- STAP 3: RESULTAAT -->
   <div id="stap-resultaat">
     <div class="resultaat-header">
-      <div class="resultaat-titel">📄 <span data-i18n="brief-uitleg-titel">Uitleg van je brief</span></div>
+      <h2 class="resultaat-titel" id="resultaat-titel" tabindex="-1">📄 <span data-i18n="brief-uitleg-titel">Uitleg van je brief</span></h2>
       <div class="resultaat-acties">
         <button class="actie-knop" onclick="afdrukken()">🖨️ <span data-i18n="brief-afdrukken">Afdrukken</span></button>
         <button class="actie-knop" onclick="kopieerTekst()">📋 <span data-i18n="brief-kopieren">Kopiëren</span></button>
@@ -890,6 +900,15 @@ const TALEN = {
     privacyTitel: '🔒 Jak przetwarzamy twoje pismo?',
     privacyAkkoord: 'Rozumiem to i zgadzam się',
   },
+  ru: {
+    uploadTitel: 'Фото или скан вашего письма',
+    uploadSub: 'Перетащите файл сюда или нажмите, чтобы выбрать',
+    contextTitel: 'Вы уже что-то знаете об этом письме?',
+    contextSub: 'Необязательно — но это поможет нам объяснить лучше',
+    headerSub: 'Сфотографируйте ваше письмо. Мы объясним, что в нём написано, что вам нужно сделать и когда.',
+    privacyTitel: '🔒 Что мы делаем с вашим письмом?',
+    privacyAkkoord: 'Я понимаю это и соглашаюсь',
+  },
 };
 
 // ─── VASTE TEKSTEN ───────────────────────────────────────────────
@@ -969,6 +988,7 @@ function wisselTaal(taal) {
   // Actief markeren
   document.querySelectorAll('.taal-item').forEach(item => {
     item.classList.toggle('actief', item.dataset.taal === taal);
+    item.setAttribute('aria-pressed', item.dataset.taal === taal ? 'true' : 'false');
   });
   document.querySelectorAll('.taal-btn').forEach(btn => {
     btn.classList.toggle('actief', btn.dataset.taal === taal);
@@ -1139,6 +1159,7 @@ function toonFout(code) {
 function startAnalyse() {
   if (!paginas.length) { toonFout('geen_bestand'); return; }
   toonStap('verwerken');
+  zetStatus('brief-bezig');
 
   if (CONFIG.DEMO_MODUS || !CONFIG.BACKEND_URL) {
     // DEMO: toon na ~6 seconden het voorbeeldresultaat
@@ -1337,8 +1358,17 @@ function toonBanner(u, taal) {
   cont.appendChild(banner);
 }
 
+// De regel voor de schermlezer: een sleutel uit i18n.js, of leeg.
+function zetStatus(sleutel) {
+  const el = document.getElementById('brief-status');
+  if (el) el.textContent = sleutel ? vt(sleutel) : '';
+}
+
 function toonResultaat(data, taal) {
   toonStap('resultaat');
+  zetStatus(null);
+  // PLAN 6: de focus naar de kop van het resultaat, zodat de schermlezer daar begint.
+  try { document.getElementById('resultaat-titel').focus({ preventScroll: true }); } catch (e) {}
   taal = taal || huidigeTaal;
   data = (data && typeof data === 'object') ? data : {};
 
