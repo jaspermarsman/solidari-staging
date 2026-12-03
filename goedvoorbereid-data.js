@@ -224,6 +224,42 @@ window.GoedVoorbereidData = {
             ],
           },
           {
+            id: 'gemeente-inburgering', emoji: '📚', titel: 'Het eerste gesprek over inburgering (brede intake)',
+            blokken: [
+              { kop: 'Hoe het werkt', type: 'tekst',
+                tekst: 'Moet je inburgeren? Dan begint het bij de gemeente met de brede intake. Dat zijn een of meer gesprekken over jou: je school, je werk, je gezin en je gezondheid.\n\nJe doet ook een toets op de computer: de leerbaarheidstoets. Die toets laat zien hoe je het best Nederlands kunt leren. Je hoeft er nog geen Nederlands voor te kennen. De uitleg is er in veel talen.\n\nDaarna maken jullie samen een plan: het PIP (persoonlijk plan inburgering en participatie). Daarin staat hoe je Nederlands gaat leren en wat je verder gaat doen, zoals werk of een opleiding.' },
+              { kop: 'Wat de gemeente gaat vragen', type: 'lijst', items: [
+                'Welke school heb je gedaan, en welk werk deed je?',
+                'Hoe gaat het met je gezondheid, en met je gezin?',
+                'Wat wil je in Nederland gaan doen: werken, leren, of allebei?',
+              ] },
+              { kop: 'Wat je meeneemt', type: 'lijst', items: [
+                'Je verblijfsdocument: de pas van de IND.',
+                'Diploma\'s of andere papieren van school en werk, als je die hebt. Ook uit je eigen land.',
+                'Heb je een bril nodig om te lezen? Neem die mee voor de toets.',
+                'Kijk in de brief van de gemeente of je nog iets anders moet meenemen.',
+              ] },
+              { kop: 'Hoe je je voorbereidt', type: 'lijst', items: [
+                'Bedenk wat je vroeger deed: school, werk, vrijwilligerswerk of zorg voor familie. Ook zonder diploma telt dat mee.',
+                'Bedenk wat je graag wilt gaan doen in Nederland.',
+                'Heb je klachten aan je gezondheid, of zorg je voor kinderen of familie? Vertel het. Daar kan het plan rekening mee houden.',
+                'Kun je niet komen? Laat het de gemeente zo snel mogelijk weten. Kom je niet zonder bericht, dan kun je een boete krijgen.',
+              ] },
+              { kop: 'Na het gesprek', type: 'lijst', items: [
+                'Je krijgt het PIP als brief van de gemeente. Lees het goed, of vraag iemand om te helpen.',
+                { intro: 'Begrijp je de brief niet?', linkTekst: 'Laat hem uitleggen met de Brief Begrijper', url: 'brief.html' },
+                'Ben je het niet eens met het plan? Zeg het tegen de gemeente. Je kunt ook bezwaar maken: dan schrijf je de gemeente dat je het er niet mee eens bent. Dat moet binnen 6 weken.',
+                'In het PIP staan afspraken, bijvoorbeeld over lessen en gesprekken. Houd je je er niet aan, dan kan de gemeente een boete geven. Lukt iets niet? Zeg het op tijd.',
+                { intro: 'Wil je weten wat je rechten en plichten zijn bij inburgering?', linkTekst: 'Kijk bij Rechten & Plichten', url: 'rechten.html' },
+              ] },
+              { kop: 'Wat jij mag zeggen of vragen', type: 'lijst', items: [
+                { zeg: 'Welke route past bij mij, en waarom?' },
+                { zeg: 'Ik wil ook werken. Kan dat naast de lessen?' },
+                { zeg: 'Wie is mijn contactpersoon bij de gemeente?' },
+              ] },
+            ],
+          },
+          {
             id: 'gemeente-wmo', emoji: '🏠', titel: 'Een gesprek over hulp of zorg thuis (Wmo)',
             blokken: [
               { kop: 'Hoe het werkt', type: 'tekst',
@@ -639,6 +675,42 @@ window.GoedVoorbereidData = {
             ],
           },
           {
+            id: 'gemeente-inburgering', emoji: '📚', titel: 'Civic integration (inburgering): the first conversation (brede intake)',
+            blokken: [
+              { kop: 'How it works', type: 'tekst',
+                tekst: 'Do you have to do inburgering (civic integration)? Then it starts at the gemeente with the brede intake. That is one or more conversations about you: your schooling, your work, your family and your health.\n\nYou also take a test on the computer: the leerbaarheidstoets. This test shows how you can best learn Dutch. You do not need to know any Dutch for it yet. The explanation is available in many languages.\n\nAfter that, you make a plan together: the PIP (personal plan for civic integration and participation). It says how you will learn Dutch and what else you will do, such as work or a course of study.' },
+              { kop: 'What the gemeente will ask', type: 'lijst', items: [
+                'What schooling did you have, and what work did you do?',
+                'How is your health, and how is your family?',
+                'What do you want to do in the Netherlands: work, study, or both?',
+              ] },
+              { kop: 'What to bring', type: 'lijst', items: [
+                'Your residence document: the card from the IND (the immigration service).',
+                'Diplomas or other papers from school and work, if you have them. Also from your own country.',
+                'Do you need glasses to read? Bring them for the test.',
+                'Check the letter from the gemeente to see if you need to bring anything else.',
+              ] },
+              { kop: 'How to prepare', type: 'lijst', items: [
+                'Think about what you did before: school, work, volunteer work or caring for family. It counts, even without a diploma.',
+                'Think about what you would like to do in the Netherlands.',
+                'Do you have health problems, or do you care for children or family? Say so. The plan can take that into account.',
+                'Can you not come? Let the gemeente know as soon as possible. If you do not come and do not let them know, you can get a fine.',
+              ] },
+              { kop: 'After the conversation', type: 'lijst', items: [
+                'You get the PIP as a letter from the gemeente. Read it carefully, or ask someone to help you.',
+                { intro: 'Do you not understand the letter?', linkTekst: 'Have it explained with the Letter Explainer', url: 'brief.html' },
+                'Do you not agree with the plan? Tell the gemeente. You can also make a bezwaar: then you write to the gemeente that you do not agree with it. You must do this within 6 weeks.',
+                'The PIP contains agreements, for example about lessons and meetings. If you do not keep to them, the gemeente can give a fine. Is something not working out? Say so in time.',
+                { intro: 'Do you want to know your rights and duties in inburgering?', linkTekst: 'Look at Rights & Duties', url: 'rechten.html' },
+              ] },
+              { kop: 'What you can say or ask', type: 'lijst', items: [
+                { zeg: 'Welke route past bij mij, en waarom?', eigen: 'Which route suits me, and why?' },
+                { zeg: 'Ik wil ook werken. Kan dat naast de lessen?', eigen: 'I also want to work. Is that possible alongside the lessons?' },
+                { zeg: 'Wie is mijn contactpersoon bij de gemeente?', eigen: 'Who is my contact person at the gemeente?' },
+              ] },
+            ],
+          },
+          {
             id: 'gemeente-wmo', emoji: '🏠', titel: 'A conversation about help or care at home (Wmo)',
             blokken: [
               { kop: 'How it works', type: 'tekst',
@@ -981,6 +1053,42 @@ window.GoedVoorbereidData = {
                 { zeg: 'Wat kost het?', eigen: 'كم يكلّف؟' },
                 { zeg: 'Wanneer is het klaar?', eigen: 'متى يكون جاهزاً؟' },
                 { zeg: 'Ik begrijp het niet, kunt u het rustiger uitleggen?', eigen: 'لا أفهم، هل يمكنك أن تشرح بهدوء أكثر؟' },
+              ] },
+            ],
+          },
+          {
+            id: 'gemeente-inburgering', emoji: '📚', titel: 'الحديث الأول عن الاندماج inburgering (brede intake)',
+            blokken: [
+              { kop: 'كيف يعمل الأمر', type: 'tekst',
+                tekst: 'هل يجب عليك الاندماج (inburgering)؟ عندها يبدأ الأمر عند الـgemeente بالـbrede intake. هذا حديث واحد أو أكثر عنك: عن دراستك، وعملك، وعائلتك، وصحتك.\n\nتقوم أيضاً باختبار على الكمبيوتر: الـleerbaarheidstoets. هذا الاختبار يُظهر ما هي أفضل طريقة لك لتعلّم اللغة الهولندية. لا تحتاج أن تعرف الهولندية من أجله. الشرح موجود بلغات كثيرة.\n\nبعد ذلك تضع أنت والـgemeente خطة معاً: الـPIP (خطة شخصية للاندماج والمشاركة). فيها مكتوب كيف ستتعلّم الهولندية، وماذا ستفعل أيضاً، مثل العمل أو الدراسة.' },
+              { kop: 'ماذا ستسأل الـgemeente', type: 'lijst', items: [
+                'ماذا درستَ، وما العمل الذي كنت تقوم به؟',
+                'كيف صحتك، وكيف حال عائلتك؟',
+                'ماذا تريد أن تفعل في هولندا: أن تعمل، أو أن تتعلّم، أو الاثنين معاً؟',
+              ] },
+              { kop: 'ماذا تُحضر معك', type: 'lijst', items: [
+                'وثيقة إقامتك: البطاقة من دائرة الهجرة (IND).',
+                'شهادات أو أوراق أخرى من الدراسة والعمل، إذا كانت لديك. أيضاً من بلدك.',
+                'هل تحتاج إلى نظارة للقراءة؟ أحضرها معك من أجل الاختبار.',
+                'انظر في رسالة الـgemeente هل يجب أن تُحضر شيئاً آخر.',
+              ] },
+              { kop: 'كيف تستعد', type: 'lijst', items: [
+                'فكّر في ما كنت تفعله من قبل: الدراسة، العمل، العمل التطوعي أو رعاية العائلة. هذا يُحسب أيضاً حتى بدون شهادة.',
+                'فكّر في ما تحب أن تفعله في هولندا.',
+                'هل عندك مشاكل في صحتك، أو تعتني بأطفال أو بأفراد من العائلة؟ قل ذلك. يمكن للخطة أن تأخذ ذلك في الحسبان.',
+                'لا تستطيع أن تأتي؟ أخبر الـgemeente بأسرع ما يمكن. إذا لم تأتِ بدون أن تُخبر، يمكن أن تحصل على غرامة.',
+              ] },
+              { kop: 'بعد الحديث', type: 'lijst', items: [
+                'تحصل على الـPIP في رسالة من الـgemeente. اقرأه جيداً، أو اطلب من أحد أن يساعدك.',
+                { intro: 'لا تفهم الرسالة؟', linkTekst: 'دع فاهم الرسائل يشرحها لك', url: 'brief.html' },
+                'لا توافق على الخطة؟ قل ذلك للـgemeente. يمكنك أيضاً أن تقدّم bezwaar: عندها تكتب إلى الـgemeente أنك لا توافق. يجب أن تفعل ذلك خلال 6 أسابيع.',
+                'في الـPIP اتفاقات، مثلاً عن الدروس واللقاءات. إذا لم تلتزم بها، يمكن أن تعطيك الـgemeente غرامة. هل هناك شيء لا تستطيع القيام به؟ قل ذلك في الوقت المناسب.',
+                { intro: 'هل تريد أن تعرف ما هي حقوقك وواجباتك في الاندماج (inburgering)؟', linkTekst: 'انظر في الحقوق والواجبات', url: 'rechten.html' },
+              ] },
+              { kop: 'ماذا يمكنك أن تقول أو تسأل', type: 'lijst', items: [
+                { zeg: 'Welke route past bij mij, en waarom?', eigen: 'أي مسار يناسبني، ولماذا؟' },
+                { zeg: 'Ik wil ook werken. Kan dat naast de lessen?', eigen: 'أريد أن أعمل أيضاً. هل يمكن ذلك إلى جانب الدروس؟' },
+                { zeg: 'Wie is mijn contactpersoon bij de gemeente?', eigen: 'من هو الشخص الذي أتواصل معه في الـgemeente؟' },
               ] },
             ],
           },
@@ -1331,6 +1439,42 @@ window.GoedVoorbereidData = {
             ],
           },
           {
+            id: 'gemeente-inburgering', emoji: '📚', titel: 'Uyum süreci (inburgering): ilk görüşme (brede intake)',
+            blokken: [
+              { kop: 'Nasıl işler', type: 'tekst',
+                tekst: 'Inburgering (uyum süreci) yapman mı gerekiyor? O zaman süreç gemeente’de brede intake ile başlar. Bu, seninle ilgili bir veya daha fazla görüşmedir: okulun, işin, ailen ve sağlığın.\n\nBilgisayarda bir test de yaparsın: leerbaarheidstoets. Bu test, Hollandacayı en iyi nasıl öğrenebileceğini gösterir. Bunun için henüz Hollandaca bilmen gerekmez. Açıklama birçok dilde vardır.\n\nSonra birlikte bir plan yaparsınız: PIP (kişisel uyum ve katılım planı). Bu planda Hollandacayı nasıl öğreneceğin ve başka neler yapacağın yazar, örneğin iş veya eğitim.' },
+              { kop: 'Gemeente ne soracak', type: 'lijst', items: [
+                'Hangi okulu okudun ve ne iş yaptın?',
+                'Sağlığın nasıl, ailen nasıl?',
+                'Hollanda’da ne yapmak istiyorsun: çalışmak mı, okumak mı, yoksa ikisi de mi?',
+              ] },
+              { kop: 'Yanına ne alırsın', type: 'lijst', items: [
+                'Oturma belgen: IND’nin (göç dairesinin) verdiği kart.',
+                'Varsa okuldan ve işten diplomalar veya başka belgeler. Kendi ülkenden olanlar da.',
+                'Okumak için gözlüğe ihtiyacın var mı? Test için yanına al.',
+                'Yanına başka bir şey alman gerekip gerekmediğini gemeente’nin mektubunda kontrol et.',
+              ] },
+              { kop: 'Nasıl hazırlanırsın', type: 'lijst', items: [
+                'Önceden ne yaptığını düşün: okul, iş, gönüllü iş veya aileye bakmak. Diploman olmasa da bu sayılır.',
+                'Hollanda’da ne yapmak istediğini düşün.',
+                'Sağlık sorunların var mı, ya da çocuklara veya aileye bakıyor musun? Bunu anlat. Plan bunu dikkate alabilir.',
+                'Gelemiyor musun? Bunu gemeente’ye en kısa zamanda bildir. Haber vermeden gelmezsen para cezası alabilirsin.',
+              ] },
+              { kop: 'Görüşmeden sonra', type: 'lijst', items: [
+                'PIP’i gemeente’den bir mektup olarak alırsın. Dikkatlice oku veya birinden yardım iste.',
+                { intro: 'Mektubu anlamıyor musun?', linkTekst: 'Mektup Açıklama Aracı ile açıklat', url: 'brief.html' },
+                'Plana katılmıyor musun? Bunu gemeente’ye söyle. Ayrıca bezwaar da yapabilirsin: o zaman gemeente’ye buna katılmadığını yazarsın. Bunu 6 hafta içinde yapman gerekir.',
+                'PIP’te anlaşmalar vardır, örneğin dersler ve görüşmeler hakkında. Bunlara uymazsan gemeente para cezası verebilir. Bir şey olmuyor mu? Zamanında söyle.',
+                { intro: 'Inburgering’de hakların ve görevlerin neler, bilmek istiyor musun?', linkTekst: 'Haklar ve Görevler’e bak', url: 'rechten.html' },
+              ] },
+              { kop: 'Ne söyleyebilir veya sorabilirsin', type: 'lijst', items: [
+                { zeg: 'Welke route past bij mij, en waarom?', eigen: 'Hangi yol bana uygun ve neden?' },
+                { zeg: 'Ik wil ook werken. Kan dat naast de lessen?', eigen: 'Çalışmak da istiyorum. Bu, derslerle birlikte olur mu?' },
+                { zeg: 'Wie is mijn contactpersoon bij de gemeente?', eigen: 'Gemeente’de irtibat kişim kim?' },
+              ] },
+            ],
+          },
+          {
             id: 'gemeente-wmo', emoji: '🏠', titel: 'Evde yardım veya bakım hakkında bir görüşme (Wmo)',
             blokken: [
               { kop: 'Nasıl işler', type: 'tekst',
@@ -1673,6 +1817,42 @@ window.GoedVoorbereidData = {
                 { zeg: 'Wat kost het?', eigen: 'ክንደይ ይኸፍል?' },
                 { zeg: 'Wanneer is het klaar?', eigen: 'መዓስ ይዳሎ?' },
                 { zeg: 'Ik begrijp het niet, kunt u het rustiger uitleggen?', eigen: 'ኣይተረድኣንን፡ ቀስ ኢልኩም ከተብርሁለይ ትኽእሉ ዲኹም?' },
+              ] },
+            ],
+          },
+          {
+            id: 'gemeente-inburgering', emoji: '📚', titel: 'ብዛዕባ ምውህሃድ (inburgering) ቀዳማይ ዝርርብ (brede intake)',
+            blokken: [
+              { kop: 'ከመይ ይሰርሕ', type: 'tekst',
+                tekst: 'ምውህሃድ (inburgering) ግዴታኹም ድዩ? ሽዑ ኣብ gemeente ብ brede intake ይጅምር። እዚ ብዛዕባኹም ሓደ ወይ ዝያዳ ዝርርባት እዩ፦ ብዛዕባ ትምህርትኹም፡ ስራሕኩም፡ ስድራኹምን ጥዕናኹምን።\n\nኣብ ኮምፒዩተር ፈተና እውን ትወስዱ፦ እቲ leerbaarheidstoets። እዚ ፈተና ቋንቋ ዳች ብኸመይ ብዝበለጸ ክትመሃሩ ከም እትኽእሉ የርኢ። ንዕኡ ገና ዳች ክትፈልጡ ኣየድልየኩምን። መብርሂ ብብዙሕ ቋንቋታት ኣሎ።\n\nድሕሪኡ ምስ gemeente ብሓባር ውጥን ትገብሩ፦ እቲ PIP (ውልቃዊ ውጥን ምውህሃድን ተሳትፎን)። ኣብኡ ዳች ብኸመይ ከም እትመሃሩን ካልእ እንታይ ከም እትገብሩን ተጻሒፉ ኣሎ፡ ከም ስራሕ ወይ ትምህርቲ።' },
+              { kop: 'gemeente እንታይ ክሓትት እዩ', type: 'lijst', items: [
+                'እንታይ ትምህርቲ ተማሂርኩም፡ እንታይ ስራሕ ከኣ ትሰርሑ ኔርኩም?',
+                'ጥዕናኹም ከመይ እዩ፡ ስድራኹምከ?',
+                'ኣብ ሆላንድ እንታይ ክትገብሩ ትደልዩ፦ ክትሰርሑ፡ ክትመሃሩ፡ ወይ ክልቲኡ?',
+              ] },
+              { kop: 'እንታይ ትማልኡ', type: 'lijst', items: [
+                'ናይ መንበሪ ሰነድኩም፦ ናይ IND (ቤት ጽሕፈት ኢሚግሬሽን) ካርድ።',
+                'ዲፕሎማታት ወይ ካልኦት ወረቓቕቲ ናይ ትምህርትን ስራሕን፡ እንተሃልዩኩም። ካብ ዓድኹም ዝመጹ እውን።',
+                'ንምንባብ መነጽር የድልየኩም ድዩ? ንፈተና ሒዝኩምዎ ምጹ።',
+                'ካልእ ክትማልእዎ ዘለኩም ነገር እንተሎ፡ ኣብ ደብዳበ gemeente ርኣዩ።',
+              ] },
+              { kop: 'ከመይ ትዳለዉ', type: 'lijst', items: [
+                'ቅድሚ ሕጂ እንታይ ትገብሩ ከም ዝነበርኩም ሕሰቡ፦ ትምህርቲ፡ ስራሕ፡ ወለንታዊ ስራሕ ወይ ስድራ ምክንኻን። ብዘይ ዲፕሎማ እውን እዚ ይቑጸር እዩ።',
+                'ኣብ ሆላንድ እንታይ ክትገብሩ ከም እትደልዩ ሕሰቡ።',
+                'ናይ ጥዕና ጸገም ኣለኩም ድዩ፡ ወይ ንቘልዑ ወይ ንስድራ ትከናኸኑ ዲኹም? ንገሩ። እቲ ውጥን ነዚ ኣብ ግምት ከእትዎ ይኽእል እዩ።',
+                'ክትመጽኡ ዘይትኽእሉ ዲኹም? ን gemeente ብቕልጡፍ ኣፍልጡ። ከይሓበርኩም እንተ ዘይመጺእኩም፡ ናይ ገንዘብ መቕጻዕቲ ክወሃበኩም ይኽእል እዩ።',
+              ] },
+              { kop: 'ድሕሪ እቲ ዝርርብ', type: 'lijst', items: [
+                'ነቲ PIP ከም ደብዳበ ካብ gemeente ትቕበልዎ። ብጽቡቕ ኣንብብዎ፡ ወይ ሓደ ሰብ ክሕግዘኩም ሕተቱ።',
+                { intro: 'ነቲ ደብዳበ ኣይተረድኣኩምን ድዩ?', linkTekst: 'ብመብርሂ ደብዳበ ክግለጸልኩም ግበሩ', url: 'brief.html' },
+                'ምስቲ ውጥን ኣይትሰማምዑን ዲኹም? ን gemeente ንገርዎም። bezwaar ክትገብሩ እውን ትኽእሉ ኢኹም፦ ሽዑ ከም ዘይትሰማምዑ ናብ gemeente ትጽሕፉ። እዚ ኣብ ውሽጢ 6 ሰሙን ክኸውን ኣለዎ።',
+                'ኣብ PIP ስምምዓት ኣለዉ፡ ንኣብነት ብዛዕባ ትምህርትታትን ዝርርባትን። ነዚኦም እንተ ዘይተኸተልኩም፡ gemeente ናይ ገንዘብ መቕጻዕቲ ክህብ ይኽእል እዩ። ክትገብርዎ ዘይትኽእሉ ነገር ኣሎ ድዩ? ብግዜኡ ንገሩ።',
+                { intro: 'ኣብ ምውህሃድ (inburgering) እንታይ መሰላትን ግዴታታትን ከም ዘለኩም ክትፈልጡ ትደልዩ ዲኹም?', linkTekst: 'ኣብ መሰላትን ግዴታታትን ርኣዩ', url: 'rechten.html' },
+              ] },
+              { kop: 'እንታይ ክትብሉ ወይ ክትሓቱ ትኽእሉ', type: 'lijst', items: [
+                { zeg: 'Welke route past bij mij, en waarom?', eigen: 'ኣየናይ መስርሕ እዩ ዝሰማምዓኒ፡ ስለምንታይከ?' },
+                { zeg: 'Ik wil ook werken. Kan dat naast de lessen?', eigen: 'ክሰርሕ እውን እደሊ እየ። ምስቲ ትምህርትታት ጎኒ ንጎኒ ይከኣል ድዩ?' },
+                { zeg: 'Wie is mijn contactpersoon bij de gemeente?', eigen: 'ኣብ gemeente ምሳይ ዝራኸብ ሰብ መን እዩ?' },
               ] },
             ],
           },
@@ -2023,6 +2203,42 @@ window.GoedVoorbereidData = {
             ],
           },
           {
+            id: 'gemeente-inburgering', emoji: '📚', titel: 'Перша розмова про inburgering (brede intake)',
+            blokken: [
+              { kop: 'Як це працює', type: 'tekst',
+                tekst: 'Тобі треба пройти inburgering (громадянську інтеграцію)? Тоді все починається в gemeente з brede intake. Це одна або кілька розмов про тебе: твоє навчання, твоя робота, твоя сім\'я і твоє здоров\'я.\n\nТи також проходиш тест на комп\'ютері: leerbaarheidstoets. Цей тест показує, як тобі найкраще вчити нідерландську мову. Для нього ще не треба знати нідерландську. Пояснення є багатьма мовами.\n\nПотім ви разом складаєте план: PIP (особистий план інтеграції та участі в суспільстві). У ньому написано, як ти будеш вчити нідерландську і що ти ще будеш робити, наприклад працювати або навчатися.' },
+              { kop: 'Що запитає gemeente', type: 'lijst', items: [
+                'Яка в тебе освіта, і яка в тебе була робота?',
+                'Як твоє здоров\'я, і як справи в сім\'ї?',
+                'Чим ти хочеш займатися в Нідерландах: працювати, вчитися чи і те, і те?',
+              ] },
+              { kop: 'Що взяти із собою', type: 'lijst', items: [
+                'Твій документ на проживання: картка від IND (служби імміграції та натуралізації).',
+                'Дипломи або інші документи про навчання і роботу, якщо вони в тебе є. Також із твоєї країни.',
+                'Тобі потрібні окуляри, щоб читати? Візьми їх на тест.',
+                'Подивись у листі від gemeente, чи треба взяти ще щось.',
+              ] },
+              { kop: 'Як підготуватися', type: 'lijst', items: [
+                'Подумай про своє минуле: навчання, робота, волонтерство або догляд за родиною. Навіть без диплома це враховується.',
+                'Подумай, чим ти хочеш займатися в Нідерландах.',
+                'Маєш проблеми зі здоров\'ям або доглядаєш за дітьми чи родиною? Розкажи про це. План може це врахувати.',
+                'Не можеш прийти? Повідом gemeente якомога швидше. Якщо не прийдеш і не попередиш, можеш отримати штраф.',
+              ] },
+              { kop: 'Після розмови', type: 'lijst', items: [
+                'Ти отримаєш PIP листом від gemeente. Уважно прочитай його або попроси когось допомогти.',
+                { intro: 'Не розумієш листа?', linkTekst: 'Отримай пояснення в інструменті «Пояснення листів»', url: 'brief.html' },
+                'Не погоджуєшся з планом? Скажи про це gemeente. Ти також можеш подати bezwaar: тоді ти пишеш у gemeente, що не погоджуєшся з планом. Це треба зробити протягом 6 тижнів.',
+                'У PIP записані домовленості, наприклад про уроки й розмови. Якщо ти їх не дотримуєшся, gemeente може дати штраф. Щось не виходить? Скажи про це вчасно.',
+                { intro: 'Хочеш знати, які в тебе права та обов\'язки під час inburgering?', linkTekst: 'Подивись інструмент «Права та обов\'язки»', url: 'rechten.html' },
+              ] },
+              { kop: 'Що ти можеш сказати або запитати', type: 'lijst', items: [
+                { zeg: 'Welke route past bij mij, en waarom?', eigen: 'Який маршрут мені підходить і чому?' },
+                { zeg: 'Ik wil ook werken. Kan dat naast de lessen?', eigen: 'Я також хочу працювати. Чи можна це поєднати з уроками?' },
+                { zeg: 'Wie is mijn contactpersoon bij de gemeente?', eigen: 'Хто моя контактна особа в gemeente?' },
+              ] },
+            ],
+          },
+          {
             id: 'gemeente-wmo', emoji: '🏠', titel: 'Розмова про допомогу або догляд удома (Wmo)',
             blokken: [
               { kop: 'Як це працює', type: 'tekst',
@@ -2365,6 +2581,42 @@ window.GoedVoorbereidData = {
                 { zeg: 'Wat kost het?', eigen: 'چقدر هزینه دارد؟' },
                 { zeg: 'Wanneer is het klaar?', eigen: 'کِی آماده می‌شود؟' },
                 { zeg: 'Ik begrijp het niet, kunt u het rustiger uitleggen?', eigen: 'متوجه نمی‌شوم، می‌شود آرام‌تر توضیح دهید؟' },
+              ] },
+            ],
+          },
+          {
+            id: 'gemeente-inburgering', emoji: '📚', titel: 'اولین گفت‌وگو درباره ادغام اجتماعی inburgering (brede intake)',
+            blokken: [
+              { kop: 'چطور کار می‌کند', type: 'tekst',
+                tekst: 'آیا ادغام اجتماعی (inburgering) برای شما اجباری است؟ آنگاه این کار در gemeente با brede intake شروع می‌شود. این یک یا چند گفت‌وگو درباره خود شماست: درس‌تان، کارتان، خانواده‌تان و صحت‌تان.\n\nیک امتحان روی کمپیوتر هم می‌دهید: leerbaarheidstoets. این امتحان نشان می‌دهد که شما چطور بهتر می‌توانید زبان هلندی یاد بگیرید. برای آن لازم نیست هنوز هلندی بدانید. توضیحات به زبان‌های زیادی هست.\n\nبعد شما و gemeente با هم یک برنامه می‌سازید: PIP (برنامه شخصی برای ادغام اجتماعی و مشارکت). در آن نوشته شده که چطور هلندی یاد می‌گیرید و دیگر چه کاری می‌کنید، مثل کار یا تحصیل.' },
+              { kop: 'gemeente چه خواهد پرسید', type: 'lijst', items: [
+                'چه درسی خوانده‌اید، و چه کاری می‌کردید؟',
+                'صحت‌تان چطور است، و خانواده‌تان چطور است؟',
+                'در هلند می‌خواهید چه کار کنید: کار، درس، یا هر دو؟',
+              ] },
+              { kop: 'چه چیزی همراه ببرید', type: 'lijst', items: [
+                'سند اقامت‌تان: کارت IND (اداره مهاجرت).',
+                'دیپلوم‌ها یا اسناد دیگر از درس و کار، اگر دارید. از کشور خودتان هم.',
+                'برای خواندن به عینک نیاز دارید؟ آن را برای امتحان همراه بیاورید.',
+                'در نامه gemeente ببینید که آیا چیز دیگری هم باید همراه بیاورید.',
+              ] },
+              { kop: 'چطور آماده شوید', type: 'lijst', items: [
+                'فکر کنید که قبلاً چه می‌کردید: درس، کار، کار داوطلبانه یا مراقبت از خانواده. بدون دیپلوم هم این حساب می‌شود.',
+                'فکر کنید که دوست دارید در هلند چه کاری بکنید.',
+                'در صحت‌تان مشکلی دارید، یا از کودکان یا خانواده مراقبت می‌کنید؟ آن را بگویید. برنامه می‌تواند این را در نظر بگیرد.',
+                'نمی‌توانید بیایید؟ هر چه زودتر به gemeente خبر بدهید. اگر بدون خبر نیایید، ممکن است جریمه شوید.',
+              ] },
+              { kop: 'بعد از گفت‌وگو', type: 'lijst', items: [
+                'PIP را به شکل نامه از gemeente می‌گیرید. آن را خوب بخوانید، یا از کسی بخواهید کمک‌تان کند.',
+                { intro: 'نامه را نمی‌فهمید؟', linkTekst: 'بگذارید توضیح نامه آن را برای‌تان روشن کند', url: 'brief.html' },
+                'با برنامه موافق نیستید؟ این را به gemeente بگویید. می‌توانید bezwaar هم بدهید: آنگاه به gemeente می‌نویسید که با آن موافق نیستید. این کار باید در مدت 6 هفته انجام شود.',
+                'در PIP توافق‌هایی نوشته شده، مثلاً درباره کلاس‌ها و گفت‌وگوها. اگر به آن‌ها عمل نکنید، gemeente می‌تواند جریمه کند. کاری را نمی‌توانید انجام دهید؟ به‌موقع بگویید.',
+                { intro: 'می‌خواهید بدانید در ادغام اجتماعی (inburgering) چه حقوق و وظایفی دارید؟', linkTekst: 'در حقوق و وظایف ببینید', url: 'rechten.html' },
+              ] },
+              { kop: 'چه می‌توانید بگویید یا بپرسید', type: 'lijst', items: [
+                { zeg: 'Welke route past bij mij, en waarom?', eigen: 'کدام مسیر برای من مناسب است، و چرا؟' },
+                { zeg: 'Ik wil ook werken. Kan dat naast de lessen?', eigen: 'من می‌خواهم کار هم بکنم. آیا در کنار کلاس‌ها ممکن است؟' },
+                { zeg: 'Wie is mijn contactpersoon bij de gemeente?', eigen: 'شخص تماس من در gemeente چه کسی است؟' },
               ] },
             ],
           },
@@ -2715,6 +2967,42 @@ window.GoedVoorbereidData = {
             ],
           },
           {
+            id: 'gemeente-inburgering', emoji: '📚', titel: 'Integrarea civică (inburgering): prima discuție (brede intake)',
+            blokken: [
+              { kop: 'Cum funcționează', type: 'tekst',
+                tekst: 'Trebuie să faci inburgering (integrarea civică)? Atunci începi la gemeente cu brede intake. Acestea sunt una sau mai multe discuții despre tine: școala ta, munca ta, familia ta și sănătatea ta.\n\nDai și un test pe calculator: leerbaarheidstoets. Acest test arată cum poți învăța cel mai bine olandeza. Nu trebuie să știi încă olandeză pentru el. Explicațiile există în multe limbi.\n\nApoi faceți împreună un plan: PIP (planul personal de integrare și participare). În el scrie cum vei învăța olandeza și ce vei mai face, de exemplu muncă sau studii.' },
+              { kop: 'Ce va întreba gemeente', type: 'lijst', items: [
+                'Ce școală ai făcut și ce muncă ai avut?',
+                'Cum stai cu sănătatea și cum îi merge familiei tale?',
+                'Ce vrei să faci în Olanda: să lucrezi, să înveți sau amândouă?',
+              ] },
+              { kop: 'Ce iei cu tine', type: 'lijst', items: [
+                'Documentul tău de ședere: cardul de la IND (serviciul de imigrare).',
+                'Diplome sau alte acte de la școală și de la muncă, dacă le ai. Și din țara ta.',
+                'Ai nevoie de ochelari ca să citești? Ia-i cu tine pentru test.',
+                'Uită-te în scrisoarea de la gemeente dacă mai trebuie să iei și altceva cu tine.',
+              ] },
+              { kop: 'Cum te pregătești', type: 'lijst', items: [
+                'Gândește-te ce ai făcut înainte: școală, muncă, voluntariat sau îngrijirea familiei. Contează și fără diplomă.',
+                'Gândește-te ce ți-ar plăcea să faci în Olanda.',
+                'Ai probleme de sănătate sau ai grijă de copii sau de familie? Spune asta. Planul poate ține cont de acest lucru.',
+                'Nu poți veni? Anunță gemeente cât mai repede. Dacă nu vii și nu anunți, poți primi o amendă.',
+              ] },
+              { kop: 'După discuție', type: 'lijst', items: [
+                'Primești PIP ca scrisoare de la gemeente. Citește-l cu atenție sau roagă pe cineva să te ajute.',
+                { intro: 'Nu înțelegi scrisoarea?', linkTekst: 'Primește o explicație cu Explicator de scrisori', url: 'brief.html' },
+                'Nu ești de acord cu planul? Spune asta la gemeente. Poți face și bezwaar: atunci scrii la gemeente că nu ești de acord. Trebuie să faci asta în 6 săptămâni.',
+                'În PIP sunt înțelegeri, de exemplu despre lecții și discuții. Dacă nu le respecți, gemeente poate da o amendă. Ceva nu merge? Spune la timp.',
+                { intro: 'Vrei să știi care sunt drepturile și obligațiile tale la inburgering?', linkTekst: 'Uită-te la Drepturi și obligații', url: 'rechten.html' },
+              ] },
+              { kop: 'Ce poți spune sau întreba', type: 'lijst', items: [
+                { zeg: 'Welke route past bij mij, en waarom?', eigen: 'Ce traseu mi se potrivește și de ce?' },
+                { zeg: 'Ik wil ook werken. Kan dat naast de lessen?', eigen: 'Vreau să și lucrez. Se poate pe lângă lecții?' },
+                { zeg: 'Wie is mijn contactpersoon bij de gemeente?', eigen: 'Cine este persoana mea de contact la gemeente?' },
+              ] },
+            ],
+          },
+          {
             id: 'gemeente-wmo', emoji: '🏠', titel: 'O discuție despre ajutor sau îngrijire acasă (Wmo)',
             blokken: [
               { kop: 'Cum funcționează', type: 'tekst',
@@ -3061,6 +3349,42 @@ window.GoedVoorbereidData = {
             ],
           },
           {
+            id: 'gemeente-inburgering', emoji: '📚', titel: 'Integracja obywatelska (inburgering): pierwsza rozmowa (brede intake)',
+            blokken: [
+              { kop: 'Jak to działa', type: 'tekst',
+                tekst: 'Musisz przejść inburgering (integrację obywatelską)? Wtedy zaczyna się to w gemeente od brede intake. To jedna lub kilka rozmów o tobie: o twojej szkole, pracy, rodzinie i zdrowiu.\n\nRobisz też test na komputerze: leerbaarheidstoets. Ten test pokazuje, jak najlepiej możesz uczyć się niderlandzkiego. Nie musisz jeszcze znać do niego niderlandzkiego. Wyjaśnienie jest w wielu językach.\n\nPotem razem robicie plan: PIP (osobisty plan integracji i uczestnictwa). Jest w nim napisane, jak będziesz uczyć się niderlandzkiego i co jeszcze będziesz robić, na przykład pracować albo zdobywać wykształcenie.' },
+              { kop: 'O co zapyta gemeente', type: 'lijst', items: [
+                'Do jakiej szkoły chodziłeś i jaką pracę wykonywałeś?',
+                'Jak twoje zdrowie i jak się ma twoja rodzina?',
+                'Co chcesz robić w Holandii: pracować, uczyć się czy jedno i drugie?',
+              ] },
+              { kop: 'Co zabrać ze sobą', type: 'lijst', items: [
+                'Twój dokument pobytowy: karta z IND (urzędu imigracyjnego).',
+                'Dyplomy albo inne dokumenty ze szkoły i z pracy, jeśli je masz. Także z twojego kraju.',
+                'Potrzebujesz okularów do czytania? Zabierz je na test.',
+                'Sprawdź w liście od gemeente, czy masz zabrać coś jeszcze.',
+              ] },
+              { kop: 'Jak się przygotować', type: 'lijst', items: [
+                'Pomyśl, co robiłeś wcześniej: szkoła, praca, wolontariat albo opieka nad rodziną. To się liczy także bez dyplomu.',
+                'Pomyśl, co chciałbyś robić w Holandii.',
+                'Masz problemy ze zdrowiem albo opiekujesz się dziećmi lub rodziną? Powiedz o tym. Plan może to uwzględnić.',
+                'Nie możesz przyjść? Daj znać gemeente jak najszybciej. Jeśli nie przyjdziesz i nie dasz znać, możesz dostać karę pieniężną.',
+              ] },
+              { kop: 'Po rozmowie', type: 'lijst', items: [
+                'Dostajesz PIP jako list od gemeente. Przeczytaj go uważnie albo poproś kogoś o pomoc.',
+                { intro: 'Nie rozumiesz listu?', linkTekst: 'Niech Tłumacz pism ci go wyjaśni', url: 'brief.html' },
+                'Nie zgadzasz się z planem? Powiedz to w gemeente. Możesz też złożyć bezwaar: wtedy piszesz do gemeente, że się z tym nie zgadzasz. Trzeba to zrobić w ciągu 6 tygodni.',
+                'W PIP są ustalenia, na przykład dotyczące lekcji i rozmów. Jeśli ich nie przestrzegasz, gemeente może dać karę pieniężną. Coś się nie udaje? Powiedz o tym na czas.',
+                { intro: 'Chcesz wiedzieć, jakie masz prawa i obowiązki przy inburgering?', linkTekst: 'Zobacz: Prawa i obowiązki', url: 'rechten.html' },
+              ] },
+              { kop: 'Co możesz powiedzieć lub zapytać', type: 'lijst', items: [
+                { zeg: 'Welke route past bij mij, en waarom?', eigen: 'Która ścieżka do mnie pasuje i dlaczego?' },
+                { zeg: 'Ik wil ook werken. Kan dat naast de lessen?', eigen: 'Chcę też pracować. Czy da się to łączyć z lekcjami?' },
+                { zeg: 'Wie is mijn contactpersoon bij de gemeente?', eigen: 'Kto jest moją osobą kontaktową w gemeente?' },
+              ] },
+            ],
+          },
+          {
             id: 'gemeente-wmo', emoji: '🏠', titel: 'Rozmowa o pomocy lub opiece w domu (Wmo)',
             blokken: [
               { kop: 'Jak to działa', type: 'tekst',
@@ -3403,6 +3727,42 @@ window.GoedVoorbereidData = {
                 { zeg: 'Wat kost het?', eigen: 'Сколько это стоит?' },
                 { zeg: 'Wanneer is het klaar?', eigen: 'Когда будет готово?' },
                 { zeg: 'Ik begrijp het niet, kunt u het rustiger uitleggen?', eigen: 'Я не понимаю, вы можете объяснить спокойнее?' },
+              ] },
+            ],
+          },
+          {
+            id: 'gemeente-inburgering', emoji: '📚', titel: 'Первый разговор об inburgering (brede intake)',
+            blokken: [
+              { kop: 'Как это работает', type: 'tekst',
+                tekst: 'Вам нужно пройти inburgering (интеграцию в Нидерландах)? Тогда всё начинается в gemeente (муниципалитете) с brede intake. Это одна или несколько бесед о вас: ваша учёба, ваша работа, ваша семья и ваше здоровье.\n\nВы также проходите тест на компьютере: leerbaarheidstoets. Этот тест показывает, как вам лучше всего учить нидерландский язык. Для него пока не нужно знать нидерландский. Объяснение есть на многих языках.\n\nПотом вы вместе составляете план: PIP (личный план интеграции и участия в обществе). В нём написано, как вы будете учить нидерландский и что вы ещё будете делать, например работать или учиться.' },
+              { kop: 'Что спросит gemeente (муниципалитет)', type: 'lijst', items: [
+                'Какое у вас образование, и кем вы работали?',
+                'Как ваше здоровье, и как дела у вашей семьи?',
+                'Чем вы хотите заниматься в Нидерландах: работать, учиться или и то, и другое?',
+              ] },
+              { kop: 'Что взять с собой', type: 'lijst', items: [
+                'Ваш документ о проживании: карточка от IND (службы иммиграции и натурализации).',
+                'Дипломы или другие документы об учёбе и работе, если они у вас есть. Также из вашей страны.',
+                'Вам нужны очки, чтобы читать? Возьмите их на тест.',
+                'Посмотрите в письме от gemeente (муниципалитета), нужно ли взять что-то ещё.',
+              ] },
+              { kop: 'Как подготовиться', type: 'lijst', items: [
+                'Подумайте, чем вы занимались раньше: учёба, работа, волонтёрство или уход за семьёй. Даже без диплома это учитывается.',
+                'Подумайте, чем вы хотите заниматься в Нидерландах.',
+                'У вас есть проблемы со здоровьем, или вы ухаживаете за детьми или родственниками? Расскажите об этом. План может это учесть.',
+                'Не можете прийти? Сообщите в gemeente (муниципалитет) как можно скорее. Если вы не придёте и не предупредите, вы можете получить штраф.',
+              ] },
+              { kop: 'После разговора', type: 'lijst', items: [
+                'Вы получите PIP письмом от gemeente (муниципалитета). Внимательно прочитайте его или попросите кого-нибудь помочь.',
+                { intro: 'Вы не понимаете письмо?', linkTekst: 'Получите объяснение в инструменте «Объяснение писем»', url: 'brief.html' },
+                'Вы не согласны с планом? Скажите об этом в gemeente (муниципалитете). Вы также можете подать bezwaar: тогда вы пишете в gemeente, что вы не согласны с планом. Это нужно сделать в течение 6 недель.',
+                'В PIP записаны договорённости, например об уроках и беседах. Если вы их не выполняете, gemeente (муниципалитет) может назначить штраф. Что-то не получается? Скажите об этом вовремя.',
+                { intro: 'Хотите узнать, какие у вас права и обязанности при inburgering (интеграции)?', linkTekst: 'Посмотрите инструмент «Права и обязанности»', url: 'rechten.html' },
+              ] },
+              { kop: 'Что вы можете сказать или спросить', type: 'lijst', items: [
+                { zeg: 'Welke route past bij mij, en waarom?', eigen: 'Какой маршрут мне подходит и почему?' },
+                { zeg: 'Ik wil ook werken. Kan dat naast de lessen?', eigen: 'Я тоже хочу работать. Можно ли совмещать это с уроками?' },
+                { zeg: 'Wie is mijn contactpersoon bij de gemeente?', eigen: 'Кто моё контактное лицо в gemeente (муниципалитете)?' },
               ] },
             ],
           },
