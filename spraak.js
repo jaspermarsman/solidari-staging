@@ -637,7 +637,7 @@
     },
   };
   // Talen die duizendtallen met een spatie schrijven ("1 250").
-  const SPATIE_GROEP = { PL: true, UK: true, RO: true, FA: true };
+  const SPATIE_GROEP = { PL: true, UK: true, RO: true, FA: true, RU: true };
   const VALUTA_ALLE = ['euro', 'euros', 'eur', 'евро', 'євро', 'یورو', 'يورو', 'avro', 'ዩሮ'];
 
   // Een woord ontleden in getaldelen ("tweeëndertig" → twee, en, dertig). Terugzoekend, dus
